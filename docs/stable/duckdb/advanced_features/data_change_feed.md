@@ -89,12 +89,11 @@ FROM db.table_deletions('tbl', 3, 3);
 
 <div class="monospace_table"></div>
 
-| snapshot_id | rowid | id |  val  |
-| ----------: | ----: | -: | ----- |
-|           3 |     0 |  1 | Hello |
+| id |  val  |
+| -: | ----- |
+|  1 | Hello |
 
-The result contains `snapshot_id` and `rowid` columns followed by the data columns of the table.
-There is no `change_type` column because all rows returned are deletions.
+The result contains only the data columns of the table, read using the schema as of the end snapshot. There are no `snapshot_id`, `rowid`, or `change_type` columns: each returned row is the pre-deletion image of a deleted row.
 
 `table_deletions` is an alias for the `ducklake_table_deletions` function.
 
@@ -109,10 +108,12 @@ FROM db.table_insertions('tbl', 2, 2);
 
 <div class="monospace_table"></div>
 
-| snapshot_id | rowid |  id | val      |
-| ----------: | ----: | --: | -------- |
-|           2 |     0 |   1 | Hello    |
-|           2 |     1 |   2 | DuckLake |
+|  id | val      |
+| --: | -------- |
+|   1 | Hello    |
+|   2 | DuckLake |
+
+The result contains only the data columns of the table, read using the schema as of the end snapshot. There are no `snapshot_id`, `rowid`, or `change_type` columns: each returned row is an inserted row.
 
 `table_insertions` is an alias for the `ducklake_table_insertions` function.
 
