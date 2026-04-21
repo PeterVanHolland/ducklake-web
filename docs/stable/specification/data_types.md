@@ -20,6 +20,8 @@ The types of columns are defined in the `column_type` field of the `ducklake_col
 | `uint16`        | 16-bit unsigned integer                                                                      |
 | `uint32`        | 32-bit unsigned integer                                                                      |
 | `uint64`        | 64-bit unsigned integer                                                                      |
+| `int128`        | 128-bit signed integer                                                                       |
+| `uint128`       | 128-bit unsigned integer                                                                     |
 | `float32`       | 32-bit [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) floating-point value               |
 | `float64`       | 64-bit [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) floating-point value               |
 | `decimal(P, S)` | Fixed-point decimal with precision `P` and scale `S`                                         |
