@@ -4,7 +4,7 @@ redirect_from: null
 title: Tables
 ---
 
-DuckLake 0.4 uses 28 tables to store metadata and to stage data fragments for data inlining. Below we describe all those tables and their semantics.
+DuckLake 1.0 uses 28 tables to store metadata and to stage data fragments for data inlining. Below we describe all those tables and their semantics.
 
 The following figure shows the most important 11 tables defined by the DuckLake schema:
 
