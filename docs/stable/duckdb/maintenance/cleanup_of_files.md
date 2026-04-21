@@ -46,6 +46,14 @@ CALL ducklake_cleanup_old_files(
 );
 ```
 
+#### Return Values
+
+`ducklake_cleanup_old_files` returns one row per file that was (or would be, for a dry run) deleted:
+
+| Column | Type      | Description              |
+| ------ | --------- | ------------------------ |
+| `path` | `VARCHAR` | Path of the deleted file |
+
 ## Cleanup of Orphaned Files
 
 Orphan files are files that are untracked by the DuckLake metadata catalog. They may appear due to, for example, a systems failure. DuckLake provides the `ducklake_delete_orphaned_files` function to delete these files.
@@ -85,3 +93,11 @@ There is also a catalog-level option available.
 ```sql
 CALL ducklake.set_option('delete_older_than', '1 week');
 ```
+
+#### Return Values
+
+`ducklake_delete_orphaned_files` returns one row per orphaned file that was (or would be, for a dry run) deleted:
+
+| Column | Type      | Description                       |
+| ------ | --------- | --------------------------------- |
+| `path` | `VARCHAR` | Path of the deleted orphaned file |
