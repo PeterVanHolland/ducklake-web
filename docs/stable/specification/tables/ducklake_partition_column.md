@@ -25,7 +25,7 @@ The table of supported transforms is as follows.
 | Transform             |                                    Source type(s)                                 |                           Description                        | Result&nbsp;type |
 | --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------- |
 | `identity`            | Any                                                                               | Source value, unmodified                                     | Source type |
-| `year`                | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract a date or timestamp year, as years from 1970         | `int64`     |
-| `month`               | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract a date or timestamp month, as months from 1970-01-01 | `int64`     |
-| `day`                 | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract a date or timestamp day, as days from 1970-01-01     | `int64`     |
-| `hour`                | `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns`         | Extract a timestamp hour, as hours from 1970-01-01 00:00:00  | `int64`     |
+| `year`                | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract the calendar year of a date or timestamp             | `int64`     |
+| `month`               | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract the calendar month of a date or timestamp, from `1` to `12`   | `int64`     |
+| `day`                 | `date`, `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns` | Extract the calendar day of a date or timestamp, from `1` to `31`     | `int64`     |
+| `hour`                | `timestamp`, `timestamptz`, `timestamp_s`, `timestamp_ms`, `timestamp_ns`         | Extract the hour of day of a timestamp, from `0` to `23`     | `int64`     |
