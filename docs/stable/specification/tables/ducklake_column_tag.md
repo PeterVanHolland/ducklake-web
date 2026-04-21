@@ -4,7 +4,7 @@ redirect_from: null
 title: ducklake_column_tag
 ---
 
-Columns can also have tags, those are defined in this table.
+Columns can have key/value tags, stored in this table. The only statement that populates this table in DuckLake 1.0 is `COMMENT ON COLUMN`, which inserts a row with `key` set to `comment` and `value` set to the comment text; no dedicated column-level `SET TAG` SQL syntax exists in DuckLake 1.0.
 
 | Column name      | Column type |             |
 | ---------------- | ----------- | ----------- |
