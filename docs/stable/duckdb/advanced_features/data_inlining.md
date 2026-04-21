@@ -16,7 +16,7 @@ Inlined data behaves exactly the same as data written to Parquet files. The only
 
 ## Configuring Data Inlining
 
-Data inlining is enabled by default with a row limit of 10. Any inserts or deletes that affect fewer rows than `data_inlining_row_limit` are automatically written to inlined tables instead of Parquet files.
+Data inlining is enabled by default with a row limit of 10. Any inserts or deletes that affect at most `data_inlining_row_limit` rows are automatically written to inlined tables instead of Parquet files.
 
 ### Global Default
 
@@ -51,7 +51,7 @@ CALL my_ducklake.set_option('data_inlining_row_limit', 10, table_name => 't');
 
 ## Insertion Inlining
 
-When insertion inlining is enabled, small inserts are stored directly in the metadata catalog instead of creating a new Parquet data file. DuckLake automatically creates and manages a per-table inlined data table with the following structure:
+When insertion inlining is enabled, inserts of at most `data_inlining_row_limit` rows are stored directly in the metadata catalog instead of creating a new Parquet data file. DuckLake automatically creates and manages a per-table inlined data table with the following structure:
 
 ```sql
 -- created and managed internally by DuckLake; one table per schema version
@@ -106,7 +106,7 @@ SELECT count(*) FROM glob('inlining.duckdb.files/**');
 
 ## Deletion Inlining
 
-When deletion inlining is enabled, deletes from existing Parquet data files that affect fewer rows than `DATA_INLINING_ROW_LIMIT` are stored directly in the metadata catalog instead of creating a Parquet delete file. DuckLake automatically creates and manages a per-table inlined deletion table with the following structure:
+When deletion inlining is enabled, deletes from existing Parquet data files that affect at most `data_inlining_row_limit` rows are stored directly in the metadata catalog instead of creating a Parquet delete file. DuckLake automatically creates and manages a per-table inlined deletion table with the following structure:
 
 ```sql
 -- created and managed internally by DuckLake; one table per DuckLake table
