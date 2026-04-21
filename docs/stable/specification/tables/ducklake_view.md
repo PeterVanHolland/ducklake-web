@@ -26,4 +26,4 @@ This table describes SQL-style `VIEW` definitions.
 - `view_name` is the name of the view, e.g., `my_view`.
 - `dialect` is the SQL dialect of the view definition, e.g., `duckdb`.
 - `sql` is the SQL string that defines the view, e.g., `SELECT * FROM my_table`.
-- `column_aliases` contains a possible rename of the view columns. Can be `NULL` if no rename is set.
+- `column_aliases` contains the view's column renames as a comma-separated list of double-quoted identifiers (e.g., `"x","y"`). It is an empty string when no rename is set; it is not `NULL`.
