@@ -15,7 +15,7 @@ This table contains the information used to map a name to a [`column_id`]({% lin
 | `parent_column`   | `BIGINT`    |             |
 
 - `mapping_id` refers to a `mapping_id` from the [`ducklake_column_mapping` table]({% link docs/stable/specification/tables/ducklake_column_mapping.md %}).
-- `column_id` refers to a `column_id` from the [`ducklake_column` table]({% link docs/stable/specification/tables/ducklake_column.md %}).
+- `column_id` is a local field identifier for this mapping, assigned in source-field order starting at `0`. It is NOT a reference to [`ducklake_column.column_id`]({% link docs/stable/specification/tables/ducklake_column.md %}); the `parent_column` field refers back to this local identifier for nested sub-fields.
 - `source_name` refers to the name of the field this mapping applies to.
-- `target_field_id` refers to the `field-id` that a field with the `source_name` is mapped to.
-- `parent_column` is the `column_id` of the parent column. This is `NULL` for top-level and non-nested columns. For example, for `STRUCT` types, this would refer to the "parent" struct column.
+- `target_field_id` refers to the `column_id` in the [`ducklake_column` table]({% link docs/stable/specification/tables/ducklake_column.md %}) that the field with `source_name` is mapped to.
+- `parent_column` is the local `column_id` (of the parent row in this same mapping) of the parent column. This is `NULL` for top-level and non-nested columns. For example, for `STRUCT` types, this would refer to the "parent" struct column's local `column_id`, not its `ducklake_column.column_id`.
