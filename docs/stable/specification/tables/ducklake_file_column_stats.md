@@ -23,7 +23,7 @@ This table contains column-level statistics for a single data file.
 - `table_id` refers to a `table_id` from the [`ducklake_table` table]({% link docs/stable/specification/tables/ducklake_table.md %}).
 - `column_id` refers to a `column_id` from the [`ducklake_column` table]({% link docs/stable/specification/tables/ducklake_column.md %}).
 - `column_size_bytes` is the byte size of the column.
-- `value_count` is the number of values in the column. This does not have to correspond to the number of records in the file for nested types.
+- `value_count` is the number of non-`NULL` values in the column. For primitive columns, `value_count + null_count` equals the number of records in the file. For nested types (e.g., `list`), `value_count` on a child column counts non-`NULL` elements across all records and does not have to correspond to the number of records in the file.
 - `null_count` is the number of values in the column that are `NULL`.
 - `min_value` contains the minimum value for the column, encoded as a string. This does not have to be exact but has to be a lower bound. The value has to be cast to the actual type for accurate comparison, e.g., on integer types.
 - `max_value` contains the maximum value for the column, encoded as a string. This does not have to be exact but has to be an upper bound. The value has to be cast to the actual type for accurate comparison, e.g., on integer types.
