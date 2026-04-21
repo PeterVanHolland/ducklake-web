@@ -4,11 +4,11 @@ redirect_from: null
 title: Sorted Tables
 ---
 
-DuckLake tables can be configured with a sort order. When a sort order is defined, data is physically sorted by the specified columns whenever it is written out as Parquet — during [file compaction]({% link docs/stable/duckdb/maintenance/merge_adjacent_files.md %}) and [inlined data flushing]({% link docs/stable/duckdb/advanced_features/data_inlining.md %}).
+DuckLake tables can be configured with a sort order. When a sort order is defined, data is physically sorted by the specified columns whenever it is written out as Parquet — on direct `INSERT`, during [file compaction]({% link docs/stable/duckdb/maintenance/merge_adjacent_files.md %}), and during [inlined data flushing]({% link docs/stable/duckdb/advanced_features/data_inlining.md %}).
 
 Sorting data before writing improves the effectiveness of min/max statistics at query time, which allows the DuckDB query engine to skip data files whose value ranges do not overlap with a query's filter predicates.
 
-> **Note** Sorting applies during compaction (`ducklake_merge_adjacent_files`) and inlined data flushing (`ducklake_flush_inlined_data`). Data inserted directly is not sorted at write time. You can include an `ORDER BY` clause in your `INSERT` statement as a workaround until insert-time sorting is supported.
+> **Note** For a table with a sort order set, each new Parquet data file is written with rows in sort-key order regardless of the order in which they appear in the source `INSERT` — an explicit `ORDER BY` in the `INSERT` statement is not required.
 
 ## Example Setup
 
