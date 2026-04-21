@@ -29,6 +29,26 @@ SELECT * FROM snapshot_test.snapshots();
 | 2           | 2025-05-26 17:03:38.748+00 | 1              | {tables_inserted_into=[1]}  | NULL   | NULL           | NULL              |
 | 3           | 2025-05-26 17:03:39.788+00 | 1              | {tables_deleted_from=[1]}   | NULL   | NULL           | NULL              |
 
+### The `changes` Map
+
+The `changes` column is a `MAP(VARCHAR, VARCHAR[])` keyed by operation type, with values being a list of affected object identifiers (names for schemas/tables/views, integer ids for numbered entities). DuckLake 1.0 emits the following keys:
+
+| Key                     | Trigger                                                     | Value entries                         |
+| ----------------------- | ----------------------------------------------------------- | ------------------------------------- |
+| `schemas_created`       | `CREATE SCHEMA`                                             | Schema name                           |
+| `schemas_dropped`       | `DROP SCHEMA`                                               | `schema_id`                           |
+| `tables_created`        | `CREATE TABLE`                                              | Qualified name (`schema.table`)       |
+| `tables_dropped`        | `DROP TABLE`                                                | `table_id`                            |
+| `tables_altered`        | `ALTER TABLE`                                               | `table_id`                            |
+| `tables_inserted_into`  | `INSERT` that writes a Parquet data file                    | `table_id`                            |
+| `tables_deleted_from`   | `DELETE` that writes a Parquet delete file                  | `table_id`                            |
+| `views_created`         | `CREATE VIEW`                                               | Qualified name                        |
+| `views_dropped`         | `DROP VIEW`                                                 | `view_id`                             |
+| `inlined_insert`        | `INSERT` whose rows are stored inline (under the row limit) | `table_id`                            |
+| `inlined_delete`        | `DELETE` whose rows are stored inline (under the row limit) | `table_id`                            |
+| `flushed_inlined`       | `ducklake_flush_inlined_data`                               | `table_id`                            |
+| `merge_adjacent`        | `ducklake_merge_adjacent_files`                             | `table_id`                            |
+
 It is also possible to retrieve the latest snapshot id directly with a function.
 
 ```sql
