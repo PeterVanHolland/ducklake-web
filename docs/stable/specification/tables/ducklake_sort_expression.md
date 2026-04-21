@@ -19,7 +19,7 @@ The `ducklake_sort_expression` table stores the individual sort key expressions 
 - `sort_id` refers to a `sort_id` from the [`ducklake_sort_info` table]({% link docs/stable/specification/tables/ducklake_sort_info.md %}).
 - `table_id` refers to a `table_id` from the [`ducklake_table` table]({% link docs/stable/specification/tables/ducklake_table.md %}).
 - `sort_key_index` defines the position of this expression within the sort key using 0-based indexing. For example, in `SET SORTED BY (a ASC, b DESC, c ASC)` the `sort_key_index` of `b` is `1`.
-- `expression` is the sort expression as a string. Currently only column names are supported.
+- `expression` is the sort expression as a string. Arbitrary expressions are supported, including function calls, casts, and [DuckLake macros]({% link docs/stable/duckdb/advanced_features/macros.md %}); the stored string is the expression as written in `SET SORTED BY` (e.g., `date_trunc('hour', ts)` or `(a + 1)`).
 - `dialect` identifies the SQL dialect used to interpret `expression`. Currently always `duckdb`.
 - `sort_direction` is either `ASC` or `DESC`.
 - `null_order` is either `NULLS_FIRST` or `NULLS_LAST`.
