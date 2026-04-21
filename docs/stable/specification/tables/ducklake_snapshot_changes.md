@@ -19,11 +19,11 @@ The `ducklake_snapshot_changes` table contains a summary of changes made by a sn
 * `snapshot_id` refers to a `snapshot_id` from the [`ducklake_snapshot` table]({% link docs/stable/specification/tables/ducklake_snapshot.md %}).
 * `changes_made` is a comma-separated list of high-level changes made by the snapshot. The values that are contained in this list have the following format:
     * `created_schema:⟨schema_name⟩`{:.language-sql .highlight} – the snapshot created a schema with the given name.
-    * `created_table:⟨table_name⟩`{:.language-sql .highlight} – the snapshot created a table with the given name.
-    * `created_view:⟨view_name⟩`{:.language-sql .highlight} – the snapshot created a view with the given name.
+    * `created_table:⟨schema_name⟩.⟨table_name⟩`{:.language-sql .highlight} – the snapshot created a table, qualified by its schema.
+    * `created_view:⟨schema_name⟩.⟨view_name⟩`{:.language-sql .highlight} – the snapshot created a view, qualified by its schema.
     * `inserted_into_table:⟨table_id⟩`{:.language-sql .highlight} – the snapshot inserted data into the given table.
     * `deleted_from_table:⟨table_id⟩`{:.language-sql .highlight} – the snapshot deleted data from the given table.
-    * `compacted_table:⟨table_id⟩`{:.language-sql .highlight} – the snapshot run a compaction operation on the given table.
+    * `merge_adjacent:⟨table_id⟩`{:.language-sql .highlight} – the snapshot ran a file-merge compaction (via `ducklake_merge_adjacent_files`) on the given table.
     * `dropped_schema:⟨schema_id⟩`{:.language-sql .highlight} – the snapshot dropped the given schema.
     * `dropped_table:⟨table_id⟩`{:.language-sql .highlight} – the snapshot dropped the given table.
     * `dropped_view:⟨view_id⟩`{:.language-sql .highlight} – the snapshot dropped the given view.
