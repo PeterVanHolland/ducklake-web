@@ -82,6 +82,16 @@ See all options for the given attached DuckLake
 FROM my_ducklake.options();
 ```
 
+The `options` function returns one row per option that is currently set on the catalog, keyed by option name and scope:
+
+| Column        | Description                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `option_name` | Name of the option, e.g., `data_inlining_row_limit`.                                      |
+| `description` | Short human-readable description of the option.                                           |
+| `value`       | Current value as a string (parsed per option type).                                       |
+| `scope`       | One of `GLOBAL`, `SCHEMA`, `TABLE` indicating the scope at which this value was set.      |
+| `scope_entry` | For scoped rows, the schema or table the setting applies to; `NULL` for `GLOBAL` scope.   |
+
 ### Scoping
 
 Options can be set either globally, per-schema or per-table.
